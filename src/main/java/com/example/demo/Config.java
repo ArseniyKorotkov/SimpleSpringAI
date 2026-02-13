@@ -2,6 +2,7 @@ package com.example.demo;
 
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.QuestionAnswerAdvisor;
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.memory.InMemoryChatMemory;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.reader.TextReader;
@@ -13,6 +14,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
+
+import java.util.List;
 
 @Configuration
 public class Config {
@@ -64,4 +67,14 @@ public class Config {
                 1       // приоритет
         );
     }
+
+    @Bean
+    public SafeGuardAdvisor safeGuardAdvisor() {
+        return new SafeGuardAdvisor(
+                List.of("погода"),                              // Список стоп-слов
+                "Извините, я не могу обсуждать подобные темы.",     // Ответ при блокировке
+                0                                                   // приоритет
+        );
+    }
+
 }
