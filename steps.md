@@ -20,3 +20,27 @@
    Эта концепция, когда для смены модели не надо переписывать код, называется Model Interchangeability (Взаимозаменяемость моделей).
 
    </details>
+
+3. <details>
+   <summary>springAI personality</summary>
+
+   1. Создал файл с инструкциями персонализации "personAI.st". 
+      Формат ".st" является эталоном для выполнения этой задачи. 
+      В данном формате допускается использование placeholder в формате **{key}**, которые можно заполнить из кода
+   
+   2. Добавил эти инструкции в chatClient.
+   
+      Нюансы добавления:
+
+      - defaultSystem - метод в chatClient.builder (будет добавлен автоматически во все создаваемые prompt) 
+      - system - метод в chatClient.prompt().builder (будет добавлен только в конкретный prompt)
+      - Записи "defaultSystem(personAI)" и "defaultSystem(s -> s.text(personAI))" эквивалентны
+      - defaultSystem и system перезаписываю сами себя, но system дополняет defaultSystem если system не изменяет напрямую данные внесенные из defaultSystem
+      
+   3. Заменил placeholder в файле персонализации на переменную запроса
+   
+   Под капотом разница в том, что инструкции из personAI.st записываются в файл запроса как метаданные, а пользовательские остаются частью запроса
+
+   Концепция Prompt Templates (Шаблоны подсказок)
+
+   </details>
