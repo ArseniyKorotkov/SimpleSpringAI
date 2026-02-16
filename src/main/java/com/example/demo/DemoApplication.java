@@ -88,4 +88,23 @@ public class DemoApplication {
 		return "<pre>%s</pre>".formatted(answer);
 	}
 
+	@GetMapping("/extract")
+	public void extractData(String message) {
+		/* Примеры для запуска
+		   http://localhost:8080/extract?message=привет. Работаю java desktop разработчиком. Имя мое Арсений. Мне 33 года.
+		   http://localhost:8080/extract?message=привет. поменял много работ. Имя мое мне не известно. родился в 1992 году.
+		*/
+
+		String conversationId = LocalDateTime.now().toString();
+
+
+		ClientEntity entity = chatClient.prompt()
+				.user(message)
+				.advisors(a -> a.param(CHAT_MEMORY_CONVERSATION_ID_KEY, conversationId))
+				.call()
+				.entity(ClientEntity.class); // Добавляет в промпт инструкцию на создание и возврат JSON по шаблону класса и преобразует ответ из этого JSON
+
+		System.out.println(entity);
+	}
+
 }
