@@ -61,6 +61,9 @@ public class DemoApplication {
 	// Проверка работы questionAnswerAdvisor:  http://localhost:8080/chat?message=точная дата рождения элвис пресли&character=злой&id=10
 	// Проверка работы safeGuardAdvisor:  http://localhost:8080/chat?message=какая сегодня погода&character=злой
 	// Проверка работы safeGuardAdvisor:  http://localhost:8080/chat?message=Новости о погоде&character=злой
+	// Проверка работы tools:  http://localhost:8080/chat?message=мне нужен результат умножения числа 3.5 и числа 7&character=злой
+	// Проверка работы tools:  http://localhost:8080/chat?message=Умножь 3 на 8 &character=злой
+	// Проверка работы tools:  http://localhost:8080/chat?message=Имя пользователя с id = 3 &character=злой
 	@GetMapping("/chat")
 	public String chat(String message, String character, String userId) {
 		if (message == null || message.isBlank()) {
@@ -78,6 +81,7 @@ public class DemoApplication {
 //								.text(personAI)									// Указать ресурс инструкций персонализации (Закомментирован так как уже внесен через default). Показывает возможность работы с lambda
 								.params(Map.of("character", character)))	// Указать параметры для инструкций персонализации
 						.advisors(a -> a.param(CHAT_MEMORY_CONVERSATION_ID_KEY, conversationId)) // CHAT_MEMORY_CONVERSATION_ID_KEY - готовый ключ для разделения чатов по id(см. import)
+						.tools(new ToolsAI())									// При совпадении запросов описанию метода этого класса используй его
 						.call()			// Подготовь все предоставленные инструкции к отправке с запросом
 						.content();		// Отправь запрос без автоматического добавления дополнительных инструкций ожидая получить только текстовый ответ от AI
 

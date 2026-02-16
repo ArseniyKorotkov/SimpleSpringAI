@@ -78,3 +78,12 @@
    Так же как и Prompt Templates может добавляться в сам chatClient.defaultAdvisors(), так и в chatClient.prompt().advisors(), но при этом дополняя (не затирая) defaultAdvisors
 
    </details>
+
+5. <details>
+   <summary>tools</summary>
+   
+   Позволяет AI использовать код для вычислений или получения информации (например из базы данных). 
+
+   Но все равно приходится подробно объяснять, что именно от него требуется.
+
+   </details>
